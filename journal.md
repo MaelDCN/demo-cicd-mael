@@ -23,3 +23,47 @@ Message d'erreur de la 21 : Error: Process completed with exit code 1.
 
 10. build (25)
 No files were found with the provided path: faux-dossier/demo-cicd-*.jar. No artifacts will be uploaded.
+
+## TP 08
+1.
+    | Moment  | Tests | Couverture `Version` | Couverture `App` |
+   | ------- | ----- | -------------------- | ---------------- |
+   | étape 2 |   4   |        72 %          |       0%         |
+   | étape 6 |   7   |        75 %          |       0%         |
+   | étape 8 |   8   |        84 %          |       0%         |
+
+3.
+Rouge : 
+[INFO] Results:
+[INFO]
+[ERROR] Errors:
+[ERROR]   VersionTest.next_major_resets_minor_and_patch:48  Unresolved compilation problem:
+        The method nextMajor() is undefined for the type Version
+
+[INFO]
+[ERROR] Tests run: 5, Failures: 0, Errors: 1, Skipped: 0
+
+4.
+Vert :
+ T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.sebsy.cicd.VersionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.128 s -- in org.sebsy.cicd.VersionTest
+[INFO] 
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 
+
+5.
+new version se répète mais un refactor avec un switch case ne font pas gagner de code
+
+7.
+Prédiction : le build va échouer car on n'est qu'à 75%
+R2sultat :
+[INFO] --- jacoco:0.8.15:check (check) @ demo-cicd ---
+[INFO] Loading execution data file C:\Users\Moi\Documents\Projets dev\Cours\Cours CI - CD\tp-07-premier-workflow\projet-starter\target\jacoco.exec
+[INFO] Analyzed bundle 'demo-cicd' with 2 classes
+[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80
+
+8.
+d'après le rapport, nextPatch n'est pas couvert
