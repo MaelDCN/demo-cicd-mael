@@ -20,3 +20,6 @@ Message d'erreur de la 21 : Error: Process completed with exit code 1.
 8. 2 push car erreur sur le premier : if placé au mauvais endroit + faute de frappe
 
 9. {"version":"0.1.0-SNAPSHOT"}
+
+10. build (25)
+No files were found with the provided path: faux-dossier/demo-cicd-*.jar. No artifacts will be uploaded.
