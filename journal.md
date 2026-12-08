@@ -1,16 +1,8 @@
 ## TP 07
 
-Note 1 :
-Prédiction :
-Résutat :
-Ecart : 
+    | Run     | Heure | Durée | Lien du run |
+   | ------- | ----- | ----- | ----------- |
+   | prévu   | 13h59 | 1min  | —           |
+   | 1er run |       |       |             |
+   | 2e run  |  
 
-Note 2 :
-Prédiction :
-Résutat :
-Ecart : 
-
-Note 3 :
-Prédiction :
-Résutat :
-Ecart : 
