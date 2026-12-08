@@ -18,3 +18,5 @@ Run 2 : Cache hit for: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a80484c
 Message d'erreur de la 21 : Error: Process completed with exit code 1.
 
 8. 2 push car erreur sur le premier : if placé au mauvais endroit + faute de frappe
+
+9. {"version":"0.1.0-SNAPSHOT"}
