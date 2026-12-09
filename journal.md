@@ -87,3 +87,10 @@ https://github.com/MaelDCN/demo-cicd-mael/actions/runs/48268654650/job/148180474
 [ERROR] High: Comparison of String parameter using == or != in org.sebsy.cicd.Version.parse(String) [org.sebsy.cicd.Version] At Version.java:[line 22] ES_COMPARING_PARAMETER_STRING_WITH_EQ
 
 Même règle, même ligne, même verdict en local et en CI : pas de différence d'environnement.
+
+18.
+prediction : build fail car seuil de 80 % ne sera pas atteint, le bouton de fusion ne sera pas actif
+
+résultat : [ERROR] Failed to execute goal org.jacoco:jacoco-maven-plugin:0.8.15:check (check) on project demo-cicd: Coverage checks have not been met. See log for details. -> [Help 1]
+
+Le bouton de merge n'est pas actif
