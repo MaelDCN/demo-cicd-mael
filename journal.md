@@ -77,3 +77,11 @@ Avant de créer une erreur :
 [INFO] BugInstance size is 0
 [INFO] Error size is 0
 [INFO] No errors/warnings found
+
+12.
+[ERROR] High: Comparison of String parameter using == or != in org.sebsy.cicd.Version.parse(String) [org.sebsy.cicd.Version] At Version.java:[line 22] ES_COMPARING_PARAMETER_STRING_WITH_EQ
+
+https://github.com/MaelDCN/demo-cicd-mael/actions/runs/48268654650/job/148180474719
+
+13.
+[ERROR] High: Comparison of String parameter using == or != in org.sebsy.cicd.Version.parse(String) [org.sebsy.cicd.Version] At Version.java:[line 22] ES_COMPARING_PARAMETER_STRING_WITH_EQ
