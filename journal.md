@@ -128,3 +128,17 @@ Résultat : première ligne non CACHED après modif de App.java :
 => [build 4/6] RUN mvn -B dependency:go-offline                                  55.5s
 => [build 5/6] COPY src ./src                                                     0.1s
 => [build 6/6] RUN mvn -B clean package -DskipTests                               6.4s
+
+8.
+Run docker run -d --name app -p 8080:8080 "$IMAGE:ci"
+3e3bceb22efc4846332c6d87ba82d7f3c1ace5976161a906bec09cfe0fccec9e
+{"status":"UP"}app
+
+9.
+Run docker run -d --name app -e HEALTH=down -p 8080:8080 "$IMAGE:ci"
+2f40e3dad589529947edb34d05ed3f7375e745dac9caff02532f6c7ef81317dd
+curl: (22) The requested URL returned error: 503
+Error: /health KO
+Error: Process completed with exit code 1.
+
+10.
