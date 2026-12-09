@@ -109,7 +109,7 @@ Le bouton de merge n'est pas actif.
    | contexte avant `.dockerignore` (étape 5)      | 13.95 Ko |
    | contexte après `.dockerignore`                | 613 o  |
    | premier build en CI (étape 7)                 | 1min 24 |
-   | second build en CI                            |        |
+   | second build en CI                            | 36 sec |
    | visibilité du paquet à sa création (étape 12) |        |
 
 4.
