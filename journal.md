@@ -67,3 +67,13 @@ R2sultat :
 
 8.
 d'après le rapport, nextPatch n'est pas couvert
+
+10.
+[INFO] You have 0 Checkstyle violations.
+
+11. 
+Avant de créer une erreur :
+[INFO] --- spotbugs:4.10.4.1:check (spotbugs-check) @ demo-cicd ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
