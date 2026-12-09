@@ -94,3 +94,37 @@ prediction : build fail car seuil de 80 % ne sera pas atteint, le bouton de fusi
 résultat : [ERROR] Failed to execute goal org.jacoco:jacoco-maven-plugin:0.8.15:check (check) on project demo-cicd: Coverage checks have not been met. See log for details. -> [Help 1]
 
 Le bouton de merge n'est pas actif.
+
+##TP09
+
+2.
+{"status":"UP"}
+{"version":"0.1.0-SNAPSHOT"}
+
+3.
+    | Mesure                                        | Valeur |
+   | --------------------------------------------- | ------ |
+   | taille de `demo-cicd:local` (étape 3)         | 109 Mo |
+   | taille de `maven:3.9-eclipse-temurin-25`      | 181 Mo |
+   | contexte avant `.dockerignore` (étape 5)      | 13.95 Ko |
+   | contexte après `.dockerignore`                |  613 o |
+   | premier build en CI (étape 7)                 |        |
+   | second build en CI                            |        |
+   | visibilité du paquet à sa création (étape 12) |        |
+
+4.
+Prédiction : en modifiant une ligne pom.xml ça relancera tout le build car cela concerne la première commande du dockerfile
+
+Si on modifie App.java, le build ne se fera qu'à partir de la deuxième commande (ligne 10)
+
+
+Résultat : première ligne non CACHED après modif de App.java :
+ => [build 5/6] COPY src ./src  
+
+ après modif de POM.xml :
+ => [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8…   0.1s
+=> CACHED [build 2/6] WORKDIR /app                                                0.0s
+=> [build 3/6] COPY pom.xml .                                                     0.0s
+=> [build 4/6] RUN mvn -B dependency:go-offline                                  55.5s
+=> [build 5/6] COPY src ./src                                                     0.1s
+=> [build 6/6] RUN mvn -B clean package -DskipTests                               6.4s
