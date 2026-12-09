@@ -93,4 +93,4 @@ prediction : build fail car seuil de 80 % ne sera pas atteint, le bouton de fusi
 
 résultat : [ERROR] Failed to execute goal org.jacoco:jacoco-maven-plugin:0.8.15:check (check) on project demo-cicd: Coverage checks have not been met. See log for details. -> [Help 1]
 
-Le bouton de merge n'est pas actif
+Le bouton de merge n'est pas actif.
