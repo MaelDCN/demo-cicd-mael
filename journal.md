@@ -77,3 +77,6 @@ Avant de créer une erreur :
 [INFO] BugInstance size is 0
 [INFO] Error size is 0
 [INFO] No errors/warnings found
+
+12.
+[ERROR] Failed to execute goal com.github.spotbugs:spotbugs-maven-plugin:4.10.4.1:check (spotbugs-check) on project demo-cicd: failed with 1 bugs and 0 errors -> [Help 1]
