@@ -18,6 +18,7 @@ jobs:
     permissions:
       contents: read     # repeated: a job-level block replaces the workflow-level one
       checks: write      # dorny/test-reporter publishes its report as a check
+      issues: write      # gh issue create, when main goes red
     steps:
       - uses: actions/checkout@v7 
       - uses: actions/setup-java@v6
@@ -43,4 +44,19 @@ jobs:
           name: demo-cicd-jar
           path: target/demo-cicd-*.jar
           if-no-files-found: error
+
+      # Only on main, and only once per run: without the matrix condition, a red main would open
+      # two Issues, one per JDK.
+      - name: Ouvrir une Issue si main est rouge
+        if: failure() && github.ref == 'refs/heads/main' && matrix.java == '25'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_NUMBER: ${{ github.run_number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          gh issue create \
+            --title "CI rouge sur main — run #$RUN_NUMBER" \
+            --body "Le run #$RUN_NUMBER a échoué sur main (commit $COMMIT). Détails : $RUN_URL"
   
