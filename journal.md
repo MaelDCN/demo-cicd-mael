@@ -107,9 +107,9 @@ Le bouton de merge n'est pas actif.
    | taille de `demo-cicd:local` (étape 3)         | 109 Mo |
    | taille de `maven:3.9-eclipse-temurin-25`      | 181 Mo |
    | contexte avant `.dockerignore` (étape 5)      | 13.95 Ko |
-   | contexte après `.dockerignore`                |  613 o |
-   | premier build en CI (étape 7)                 |        |
-   | second build en CI                            |        |
+   | contexte après `.dockerignore`                | 613 o  |
+   | premier build en CI (étape 7)                 | 1min 24 |
+   | second build en CI                            | 36 sec |
    | visibilité du paquet à sa création (étape 12) |        |
 
 4.
