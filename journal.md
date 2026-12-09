@@ -85,3 +85,5 @@ https://github.com/MaelDCN/demo-cicd-mael/actions/runs/48268654650/job/148180474
 
 13.
 [ERROR] High: Comparison of String parameter using == or != in org.sebsy.cicd.Version.parse(String) [org.sebsy.cicd.Version] At Version.java:[line 22] ES_COMPARING_PARAMETER_STRING_WITH_EQ
+
+Même règle, même ligne, même verdict en local et en CI : pas de différence d'environnement.
