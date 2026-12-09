@@ -110,7 +110,7 @@ Le bouton de merge n'est pas actif.
    | contexte après `.dockerignore`                | 613 o  |
    | premier build en CI (étape 7)                 | 1min 24 |
    | second build en CI                            | 36 sec |
-   | visibilité du paquet à sa création (étape 12) | All    |
+   | visibilité du paquet à sa création (étape 12) | Public |
 
 4.
 Prédiction : en modifiant une ligne pom.xml ça relancera tout le build car cela concerne la première commande du dockerfile
@@ -142,6 +142,7 @@ Error: /health KO
 Error: Process completed with exit code 1.
 
 11.
+Tags : sha-b73f543, main
 sha-b73f543 : désigne un commit précis donc une image précise et restera sur cette image après la prochaine fusion
 main : suit la branche main, sera donc déplacé sur la nouvelle image
 
