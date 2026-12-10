@@ -39,6 +39,13 @@ jobs:
           curl -fsS http://localhost:8080/health | grep -q '"UP"' \
             || { docker logs app; echo "::error::/health KO"; exit 1; }
           docker rm -f app
+      
+      - name: Trivy scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:ci
+          severity: 'CRITICAL,HIGH'
+          exit-code: '0'
 
       # ---- Publication : seulement sur push vers main, et seulement si le smoke test est vert ----
       - name: Login GHCR
@@ -68,3 +75,5 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
+
+     

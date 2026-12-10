@@ -153,3 +153,8 @@ $ curl localhost:8080/health
 Moi@SPC MINGW64 ~/Documents/Projets dev/Cours/Cours CI - CD/tp-07-premier-workflow/projet-starter (tp09-publish)
 $ curl localhost:8080/version
 {"version":"0.1.0-SNAPSHOT"}
+
+##TP10
+1.
+a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8        refs/tags/v0.36.0
+ed142fd0673e97e23eac54620cfb913e5ce36c25        refs/tags/v0.36.0^{} => commit
