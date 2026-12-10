@@ -44,6 +44,13 @@ jobs:
           name: demo-cicd-jar
           path: target/demo-cicd-*.jar
           if-no-files-found: error
+      
+      - if: matrix.java == '25'
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom
+          path: target/bom.json
+          if-no-files-found: error
 
       # Only on main, and only once per run: without the matrix condition, a red main would open
       # two Issues, one per JDK.

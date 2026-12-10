@@ -104,6 +104,24 @@
         </executions>
       </plugin>
 
+      <!-- SBOM (TP 10) : répond à « qu'y a-t-il dans ce que je livre ? ». Produit target/bom.json. -->
+      <plugin>
+        <groupId>org.cyclonedx</groupId>
+        <artifactId>cyclonedx-maven-plugin</artifactId>
+        <version>2.9.3</version>
+        <executions>
+          <execution>
+            <id>sbom</id>
+            <phase>package</phase>
+            <goals><goal>makeBom</goal></goals>  <!-- projet simple ; makeAggregateBom sert au multi-module -->
+          </execution>
+        </executions>
+        <configuration>
+          <outputFormat>json</outputFormat>
+          <outputName>bom</outputName>
+        </configuration>
+      </plugin>
+
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-checkstyle-plugin</artifactId>

@@ -194,3 +194,35 @@ To suppress version checks, run Trivy scans with the --skip-version-check flag
 └──────────┴─────────────────┴──────────┴────────┴───────────────────┴──────────────────┴──────────────────────────────────────────────────────────────┘
 
 Résultat : il reste bien des failles mais pas sur nos dépendances donc on ne peut pas les corriger
+
+9.
+Dependabot : 5 PR ouvertes
+
+10.
+$ grep -n 'uses:' .github/workflows/*.yml
+.github/workflows/ci.yml:23:      - uses: actions/checkout@v7 
+.github/workflows/ci.yml:24:      - uses: actions/setup-java@v6
+.github/workflows/ci.yml:34:        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a  # v3.2.0
+.github/workflows/ci.yml:42:        uses: actions/upload-artifact@v7
+.github/workflows/image.yml:18:      - uses: actions/checkout@v7
+.github/workflows/image.yml:24:      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+.github/workflows/image.yml:28:        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+.github/workflows/image.yml:47:        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+.github/workflows/image.yml:58:        uses: github/codeql-action/upload-sarif@v4
+.github/workflows/image.yml:64:        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+.github/workflows/image.yml:74:        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+.github/workflows/image.yml:83:        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
+.github/workflows/image.yml:93:        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+
+les versions sont bien gardées uniquement pour actions/ et github/
+
+12.
+"name" : "log4j-core",
+      "version" : "2.26.1",
+
+13.
+"purl" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.26.1?type=jar",
+
+2 composants
+
+JUnit est écarté par le scope test
