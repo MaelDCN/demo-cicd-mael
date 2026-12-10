@@ -1,0 +1,4 @@
+# CVE-2026-136270 — glibc (libc-bin, libc6, locales) livrée par l'image de base Ubuntu 24.04.
+# Non exploitable : la variable OUTPUT_CHARSET est fixée par nous au démarrage du conteneur, jamais par une entrée externe.
+# Accepté le 2026-12-10 par Maël — à revoir le 2027-03-10 (ou dès qu'une image de base corrigée est publiée).
+CVE-2026-136270
