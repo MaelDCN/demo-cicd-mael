@@ -13,6 +13,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      security-events: write   # upload-sarif écrit dans l'onglet Security
     steps:
       - uses: actions/checkout@v7
 
@@ -40,10 +41,30 @@ jobs:
             || { docker logs app; echo "::error::/health KO"; exit 1; }
           docker rm -f app
       
-      - name: Trivy scan
+      # ---- Sécurité : avant le login, une image vulnérable n'atteint jamais le registre ----
+      # Image de base (OS) : ce qu'on subit -> rapport non bloquant, envoyé dans l'onglet Security
+      - name: Trivy scan OS (rapport)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}:ci
+          vuln-type: 'os'
+          severity: 'CRITICAL,HIGH'
+          limit-severities-for-sarif: true
+          format: 'sarif'
+          output: 'trivy-os.sarif'
+          exit-code: '0'
+
+      - name: Upload rapport OS
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: 'trivy-os.sarif'
+
+      # Dépendances (library) : ce qu'on corrige -> bloquant
+      - name: Trivy scan dépendances (bloquant)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:ci
+          vuln-type: 'library'
           severity: 'CRITICAL,HIGH'
           exit-code: '1'
 

@@ -164,3 +164,33 @@ Total: 3 (HIGH: 1, CRITICAL: 2)
 
 La plus grave : 
 │ org.apache.logging.log4j:log4j-core (app.jar) │ CVE-2021-44228 │ CRITICAL │ fixed  │ 2.14.1            │ 2.15.0, 2.3.1, 2.12.2 │ log4j-core: Remote code execution in Log4j 2.x when logs   │
+
+5.
+Prédiction : ça ne repassera pas au vert car il reste une CVE HIGH
+
+================================================
+Total: 3 (HIGH: 3, CRITICAL: 0)
+
+┌──────────┬─────────────────┬──────────┬────────┬───────────────────┬──────────────────┬──────────────────────────────────────────────────────────────┐
+│ Library  │  Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version   │                            Title                             │
+├──────────┼─────────────────┼──────────┼────────┼───────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libc-bin │ CVE-2026-136270 │ HIGH     │ fixed  │ 2.39-0ubuntu8.12  │ 2.39-0ubuntu8.13 │ The OUTPUT_CHARSET environment variable is not sanitized and │
+
+📣 Notices:
+  - Version 0.77.0 of Trivy is now available, current version is 0.70.0
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+│          │                 │          │        │                   │                  │ is passed ...                                                │
+│          │                 │          │        │                   │                  │ https://avd.aquasec.com/nvd/cve-2026-136270                  │
+├──────────┤                 │          │        │                   │                  │                                                              │
+│ libc6    │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+├──────────┤                 │          │        │                   │                  │                                                              │
+│ locales  │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+└──────────┴─────────────────┴──────────┴────────┴───────────────────┴──────────────────┴──────────────────────────────────────────────────────────────┘
+
+Résultat : il reste bien des failles mais pas sur nos dépendances donc on ne peut pas les corriger
