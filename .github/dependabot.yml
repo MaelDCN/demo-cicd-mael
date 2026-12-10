@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Actions des workflows : met à jour les SHA épinglés (et le tag en commentaire)
+  - package-ecosystem: "github-actions"
+    directory: "/"          # Dependabot va lire .github/workflows/ depuis la racine
+    schedule:
+      interval: "weekly"
+
+  # Dépendances Maven du pom.xml (log4j, JUnit, plugins...)
+  - package-ecosystem: "maven"
+    directory: "/"          # emplacement du pom.xml
+    schedule:
+      interval: "weekly"
